@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TREND-POINT取説くん</title>
+<meta name="theme-color" content="#143c6e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--navy:#143c6e;--org:#e87814;--bg:#f3f5f8;--card:#fff;--txt:#1d2430;--sub:#5b6676}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+header{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;padding:10px 14px calc(10px);display:flex;align-items:center;gap:10px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+header h1{font-size:18px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button{background:none;border:0;color:#fff;font-size:22px;padding:4px 8px;cursor:pointer}
+#back{visibility:hidden}
+main{max-width:760px;margin:0 auto;padding:12px 12px 80px}
+.search{width:100%;padding:12px 14px;font-size:16px;border:1px solid #ccd3dd;border-radius:10px;margin:4px 0 14px;background:#fff}
+.hero{background:linear-gradient(135deg,var(--navy),#2a5e9e);color:#fff;border-radius:14px;padding:16px;margin-bottom:14px}
+.hero b{color:#ffc58a}
+.hero p{margin:6px 0 0;font-size:14px;opacity:.95}
+.chap{margin:18px 0 8px;font-size:15px;color:var(--navy);font-weight:700;border-left:5px solid var(--org);padding-left:8px}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:12px;padding:13px 14px;margin:8px 0;box-shadow:0 1px 3px rgba(0,0,0,.08);cursor:pointer;border:0;width:100%;text-align:left;font-size:16px;color:var(--txt)}
+.item .ic{font-size:24px;width:32px;text-align:center}
+.item .t{flex:1}
+.item .s{display:block;font-size:12px;color:var(--sub)}
+.item:active{background:#eaf1fb}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.quick .item{margin:0;flex-direction:column;text-align:center;gap:4px;font-size:14px;padding:12px 6px}
+h2{font-size:20px;margin:6px 0 4px;color:var(--navy)}
+.lead{color:var(--sub);font-size:14px;margin:0 0 12px}
+ol.steps{list-style:none;padding:0;margin:0 0 14px;counter-reset:s}
+ol.steps li{background:#fff;border-radius:10px;padding:10px 12px 10px 48px;margin:6px 0;position:relative;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--org);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+ol.steps li.h{background:none;box-shadow:none;padding:10px 4px 2px;font-weight:700;color:var(--navy)}
+ol.steps li.h::before{content:none;counter-increment:none}
+.tip{background:#fff7ec;border-left:4px solid var(--org);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:14px}
+.tip b{color:#b55300}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:14px;margin:8px 0 14px;border-radius:8px;overflow:hidden}
+td,th{border:1px solid #dde3ea;padding:7px 8px;vertical-align:top}
+th{background:#e9eff7;white-space:nowrap;text-align:left}
+.pages{margin-top:12px}
+.pages figure{margin:10px 0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.pages img{width:100%;display:block;cursor:zoom-in}
+.pages figcaption{font-size:12px;color:var(--sub);padding:5px 10px;background:#f7f9fb}
+.nav{display:flex;gap:8px;margin-top:16px}
+.nav button{flex:1;padding:12px;border-radius:10px;border:1px solid #c9d2de;background:#fff;font-size:14px;color:var(--navy);cursor:pointer}
+.nav button:disabled{opacity:.35}
+#zoom{position:fixed;inset:0;background:#000;z-index:50;display:none;overflow:hidden;touch-action:none}
+#zoom img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none}
+#zoom .close{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:2;background:rgba(255,255,255,.9);border:0;border-radius:50%;width:44px;height:44px;font-size:22px}
+#zoom .hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#ccc;font-size:12px;z-index:2}
+mark{background:#ffe08a;padding:0 1px}
+.empty{color:var(--sub);text-align:center;padding:20px}
+footer{font-size:11px;color:var(--sub);text-align:center;margin-top:26px}
+</style>
+</head>
+<body>
+<header><button id="back" aria-label="戻る">←</button><h1 id="title">TREND-POINT取説くん</h1><button id="home" aria-label="ホーム">⌂</button></header>
+<main id="main"></main>
+<div id="zoom"><button class="close" aria-label="閉じる">✕</button><img alt=""><div class="hint">2本指で拡大・ドラッグで移動・ダブルタップで拡大/戻す</div></div>
+<script>
+const P=n=>'img/p-'+String(n).padStart(2,'0')+'.jpg';
+const CH=[
+ {id:1,name:'1 起動と画面構成'},
+ {id:2,name:'2 登録データの確認'},
+ {id:3,name:'3 距離・面積の計測'},
+ {id:4,name:'4 その他の機能'}
+];
+const S=[
+{id:'kankyo',ch:1,ic:'💻',t:'ビューアーの制限・動作環境',s:'閲覧専用・README確認',pages:[3],
+ lead:'TREND-POINTビューアー（TREND-POINTOpen.EXE）は「TREND-POINT」で作ったデータを表示・閲覧できます。データの編集・登録はできません。',
+ steps:['TREND-POINTビューアーを開きます。','出力したフォルダーを開きます。','「README.TXT」をダブルクリックします。','動作環境を確認します。']},
+{id:'kidou',ch:1,ic:'▶️',t:'ビューアーの起動',s:'TREND-POINTOpen.EXE',pages:[4],
+ steps:['「TREND-POINTOpen.EXE」をダブルクリックします。','［起動］をクリックします。'],
+ tips:['起動画面には作成者名やサムネイル画像が表示され、どんなデータかを確認できます。']},
+{id:'gamen',ch:1,ic:'🖥️',t:'画面構成',s:'各部の名称と役割',pages:[5,6],
+ table:[['TREND-POINTボタン','画面キャプチャの実行や、［アプリケーションの設定］から表示設定など。［表示色設定］で画面まわりの色も変更可'],
+ ['タブ／リボン','作業内容ごとのコマンドがグループ化されリボンにまとまり、リボンがタブでまとめられています'],
+ ['タイトル','ファイル名を表示'],['出来形プロジェクトの工種','出来形プロジェクトの場合に工種を表示'],
+ ['リボンの最小化/最大化','リボンの最小化・最大化を切り替え'],['ヘルプ','ヘルプを表示。文字列で詳細検索も可'],
+ ['データ一覧ウィンドウ','3Dビューに表示中の点群・三角網などをツリー表示。チェックのオン・オフで表示切替。下部タブでデータ情報／クリッピング／視点一覧ウィンドウに切替'],
+ ['データ情報ウィンドウ','点群の情報・表示状態、座標点、三角網・等高線、グリッド原点などを確認・変更'],
+ ['クリッピングウィンドウ','クリッピングの状況を表示・管理'],
+ ['視点一覧ウィンドウ','現在のビューを視点として登録・適用。視点からムービー作成も可'],
+ ['ステータスバー（左）','点群の全点数、マウス位置の座標値'],
+ ['ステータスバー（右）','［画面キャプチャ］［SnippingTool］［表示色設定］［スナップ設定］［表示性能の設定（精度優先/標準/速度優先）］［座標系の設定］［平面直角座標系の設定］']]},
+{id:'mouse',ch:1,ic:'🖱️',t:'拡大・縮小・移動・回転',s:'マウス操作の基本',pages:[7],
+ table:[['拡大','ホイールを奥へ転がす（マウス位置が中心）'],['縮小','ホイールを手前へ転がす'],['移動','ホイールを押したままドラッグ（紙をずらすように、見たい方向と逆へ）'],['回転','右ボタンを押したままドラッグ'],['水平に回転','Shift＋右ドラッグ（Z方向に回らない）'],['自分視点で回転','Ctrl＋右ドラッグ（周囲を見渡すように）']],
+ tips:['回転すると3Dコンパスの傾きも変わります。']},
+{id:'gaiyou',ch:2,ic:'ℹ️',t:'データ確認の前に',s:'登録されていないと表示されない',pages:[8],
+ lead:'出来形評価・断面形状・土量計算の結果は、製品版「TREND-POINT」で事前に登録されている必要があります。',
+ tips:['出来形評価結果があると、データ一覧に「ヒートマップ」などが表示され、［出来形管理］タブで3Dビューにヒートマップが出ます。','土量計算結果があるデータだけ［土量計算］タブが表示されます（無ければタブ自体が出ません）。']},
+{id:'dekigata',ch:2,ic:'🌡️',t:'出来形評価の結果を確認する',s:'ヒートマップ・合否',pages:[9,10],
+ steps:['［出来形管理］タブをクリックします。','データ一覧の「出来形」内にある［ヒートマップ］をオンにします。','［種別］を選択します。','［詳細］をクリックします。'],
+ table:[['合否','すべて規格値内なら「合格」、そうでなければ「不合格」'],['平均値','各格子の設計高と現況高の差の平均。規格値外なら［判定］に「異常値有」'],['最大値（差）','差の最大値。規格値外なら「異常値有」'],['最小値（差）','差の最小値。規格値外なら「異常値有」'],['データ数','標高差を確認できた数（棄却点含む）。不足なら「異常値有」'],['評価面積','設計面の面積'],['棄却点数','規格値外のデータ数。データ数の0.3％をこえると「異常値有」']],
+ tips:['社内規格値が未登録の場合、「社内規格値」とその「判定」は表示されません。','データ一覧の［設計面］［現況］などを非表示にするとヒートマップが見やすくなります。','結果ダイアログ右上の［設定］で表示方法を切替：「規格値段彩」＝差で色分け、「規格値内外」＝内外を単色表示。未評価箇所・欠測補間箇所・棄却点のみの表示も可。']},
+{id:'danmen',ch:2,ic:'📐',t:'断面形状を確認する',s:'縦断・横断',pages:[11,12],
+ steps:['［断面］タブをクリックします。','データ一覧の「断面」をオンにします。'],
+ tips:['表示中の断面の測点は赤色で表示されます。','横断ビュー上部のボタン、または他のビューで測点を直接クリックして断面を切替できます。','線形が複数・任意断面がある場合、複数データから抽出した場合はリストで切り替えます。','m単位の目盛でおおまかな距離・標高差を確認できます。','［断面］タブ－［表示］グループで［3D+横断］にすると上下2分割になり横断形状が見やすくなります。']},
+{id:'doryou',ch:2,ic:'⛰️',t:'土量計算の結果を確認する',s:'メッシュ土量・三角網土量',pages:[13,14,15],
+ steps:['［土量計算］タブをクリックします。','データ一覧で確認する土量データをオンにします。','3Dビューで土量データをクリックします。','［↑↓］ボタンをクリックして詳細情報を確認します。'],
+ table:[['4点平均標高法','区画の角4点の平均標高×1区画面積。切盛が相殺され数量が少なくなりやすい'],['1点法','メッシュ交点の標高×交点中心の1区画面積。数量が大きくなりやすい'],['4点柱状法','メッシュ交点の標高×1区画の1/4面積。数量が大きくなりやすい'],['三角網土量（プリズモイダル法）','2つのTINを重ねて新しい交点を含め作り直し、各面の水平面積×高低差を合計']],
+ tips:['メッシュ土量はタイル状のヒートマップで表示されます。「+」「-」で桁数を変更できます。','切土・盛土のどちらでもない格子は面積に加算されないため、盛土面積＋切土面積＝総面積にならない場合があります。','土量情報画面右上の［表示設定］で盛土色・切土色を変更。［色表示の範囲指定］で指定値以上を同色に、［範囲を指定する］で範囲内を灰色表示（完了部分の確認などに便利）。','盛土色・切土色を両方「0.000」にすると、盛土＝赤、切土＝青、差なし＝白になります。']},
+{id:'keisoku3d',ch:3,ic:'📏',t:'3Dビューで計測する',s:'斜距離・水平・高低差・延長',pages:[16,17],
+ lead:'計測結果はビューアーでは登録・保存できません（確認のみ）。',
+ steps:['［計測］タブをクリックします。','［計測］グループ－［距離と角度］をクリックします。',{h:'斜距離'},'［2点間距離］を選択します。','確認する点間の両端を順にクリックします。',{h:'水平距離'},'［水平距離］を選択します。','確認する点間の両端を順にクリックします。',{h:'高低差'},'［高低差］をクリックします。','確認する点間の両端を順にクリックします。',{h:'点群に沿った延長距離'},'［距離（リボン計測）］を選択します。（［表示形式］［計測条件］［点群への摺り付け方法］も設定）','確認する点間の両端を順にクリックします。','［終了］をクリックします。'],
+ tips:['「表示形式」を「スタッフ/ロッド」にすると、テープロッドのような表現で配置されます。','リボン計測では各点間の距離や両端の座標値も確認できます。']},
+{id:'keisokuoudan',ch:3,ic:'📊',t:'横断ビューで計測する',s:'水平・高低差・比較・延長・断面積',pages:[18,19,20],
+ steps:['［断面］タブをクリックします。','［表示］グループで［3D+横断］に設定します。','［計測］グループ－［距離と角度］をクリックします。',{h:'水平距離'},'［水平距離］を選択します。','確認する点間の両端を順にクリックします。',{h:'高低差'},'［高低差］を選択します。','確認する点間の両端を順にクリックします。',{h:'他断面との高低差'},'［高低差（比較）］をクリックします。','確認する箇所をクリックします。（表示中の断面＝オレンジ線と他断面の差が分かります）',{h:'変化点に沿った延長距離'},'［距離（リボン計測）］を選択します。','確認する点間の両端を順にクリックします。','［終了］をクリックします。',{h:'断面積'},'［断面］タブ－［計測］グループ－［面積］をクリックします。','面積を確認する領域を指定します。','［確定］をクリックします。','確認後［終了］をクリックします。'],
+ tips:['クリック箇所を間違えたら、［取消］＝はじめからやり直し、［後退］＝1つ前からやり直し。']},
+{id:'iro',ch:4,ic:'🎨',t:'表示色を変更（共通の設定）',s:'点群・三角網',pages:[21,22],
+ lead:'点群・三角網それぞれに共通設定と個別設定があり、個別の設定が優先されます。',
+ steps:[{h:'点群の表示色'},'［ホーム］タブをクリックします。','［点群の表示色］グループ－［点群の表示方法］をクリックします。','表示方法を選択します（例：［標高段彩］＝標高ごとのグラデーション）。',{h:'三角網の表示色'},'［三角網］タブをクリックします。','［表示］グループ－［不整三角形網（面）の表示方法］をクリックします。','表示方法を選択します（例：［面なし］＝ワイヤー表示）。'],
+ tips:['データ情報ウィンドウの「表示色」「面表示」でも変更できます。']},
+{id:'iro2',ch:4,ic:'🖌️',t:'表示色を変更（個別の設定）',s:'プロパティで変更',pages:[22,23],
+ steps:['データ一覧で要素を選択し、右クリック－［プロパティ（点群）］をクリック（三角網は［プロパティ（三角網）］）。','チェックをオンにし、設定を変更します。','［確定］をクリックします。'],
+ tips:['グループに複数データがある場合：ツリーを展開してデータ上で右クリック→個別変更／グループ上で右クリック→［プロパティ］で一括設定。']},
+{id:'size',ch:4,ic:'⚫',t:'点群の表示サイズを変更',s:'点が薄いとき',pages:[24],
+ steps:['［ホーム］タブをクリックします。','［点のサイズ］グループ－［点のサイズ］をクリックします。','点のサイズを選択します（例：［3ドット］）。'],
+ tips:['データ情報ウィンドウの「点のサイズ」でも変更できます。']},
+{id:'inei',ch:4,ic:'🌗',t:'点群の陰影表示を変更',s:'起伏が見づらいとき',pages:[25],
+ steps:['［ホーム］タブをクリックします。','［陰影］グループ－［陰影表示］をクリックします。','陰影を選択します（例：［中］）。'],
+ tips:['データ情報ウィンドウの「陰影表示」でも変更できます。']},
+{id:'zahyousen',ch:4,ic:'➕',t:'座標線の表示・非表示',s:'XYZ線が邪魔なとき',pages:[26],
+ steps:['［ホーム］タブをクリックします。','［補助表示］グループ－［座標線］をクリックします。'],
+ tips:['データ情報ウィンドウの「座標線」でも変更できます。']},
+{id:'clip',ch:4,ic:'✂️',t:'クリッピングを適用・解除',s:'点群の表示範囲',pages:[27],
+ lead:'データ作成者がクリッピングを登録している場合に使えます。',
+ steps:['クリッピングウィンドウで、クリッピングを選択します。','［適用］をクリックします。',{h:'解除する'},'［ホーム］タブをクリックします。','［クリッピング］グループ－［解除］をクリックします。']},
+{id:'tatebai',ch:4,ic:'↕️',t:'起伏を見やすくする',s:'縦倍率',pages:[28],
+ steps:['3Dビューツールバーの［縦倍率］を「1」→「2」などに変更します。','横断ビューはツールバーの［縦倍率］を「1」→「3」などに変更します。'],
+ tips:['3D・縦断・横断ビューで縦方向の倍率を変えられます。なだらかな地形で起伏を強調したいときに。']},
+{id:'cap',ch:4,ic:'🖨️',t:'印刷（画面キャプチャ）',s:'3Dビュー全体を画像に',pages:[29],
+ steps:['3Dビューを印刷したい状態に整えます（データ一覧で表示切替、回転・拡大で調整）。','［TREND-POINT］ボタンをクリックします。','［画面キャプチャ］－［画面キャプチャ］をクリックします。','［クリップボードにコピー］または［ファイルに保存］を選択します。','［確定］をクリックします。'],
+ tips:['クリップボードならExcelなどに貼り付けて印刷。ファイル保存なら画像を開いて印刷。']},
+{id:'snip',ch:4,ic:'📸',t:'印刷（Snipping Tool）',s:'任意の範囲を切り取り',pages:[30,31],
+ steps:['表示を整えます。','［TREND-POINT］ボタンをクリックします。','［画面キャプチャ］－［SnippingTool起動］をクリックします。','［新規］をクリックします。','キャプチャする範囲をドラッグします。','三点リーダー（［・・・］）をクリックします。','［印刷］をクリックします。'],
+ tips:['指定した範囲はコピーされるので、Excelに貼り付けることもできます。']}
+];
+const $=s=>document.querySelector(s),main=$('#main');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function hl(s,q){s=esc(s);if(!q)return s;return s.split(esc(q)).join('<mark>'+esc(q)+'</mark>')}
+function text(x){return [x.t,x.s,x.lead||'',...(x.steps||[]).map(v=>v.h||v),...(x.tips||[]),...(x.table||[]).flat()].join(' ')}
+function itemHTML(x,q){return `<button class="item" data-id="${x.id}"><span class="ic">${x.ic}</span><span class="t">${hl(x.t,q)}<span class="s">${hl(x.s,q)}</span></span>›</button>`}
+function home(q=''){
+ $('#title').textContent='TREND-POINT取説くん';$('#back').style.visibility='hidden';
+ let h=`<input class="search" id="q" type="search" placeholder="🔍 操作を検索（例：高低差、印刷、縦倍率）" value="${esc(q)}">`;
+ if(q){const r=S.filter(x=>text(x).includes(q));h+=r.length?r.map(x=>itemHTML(x,q)).join(''):'<p class="empty">見つかりませんでした</p>'}
+ else{
+  h+=`<div class="hero"><b>TREND-POINT ビューアー</b> 手順書<p>閲覧専用ビューアーの操作を、スマホでサッと確認。画像はタップで拡大できます。</p></div>`;
+  h+=`<div class="quick">${['mouse','keisoku3d','danmen','cap'].map(id=>{const x=S.find(v=>v.id===id);return `<button class="item" data-id="${id}"><span class="ic">${x.ic}</span>${x.t}</button>`}).join('')}</div>`;
+  CH.forEach(c=>{h+=`<div class="chap">${c.name}</div>`+S.filter(x=>x.ch===c.id).map(x=>itemHTML(x)).join('')});
+  h+=`<footer>出典：TREND-POINT ビューアー手順書（福井コンピュータ）<br>オフラインでも使えます</footer>`;
+ }
+ main.innerHTML=h;const qi=$('#q');qi.oninput=()=>{const v=qi.value.trim();history.replaceState(null,'',v?'#q='+encodeURIComponent(v):'#');home(v);const n=$('#q');n.focus();n.setSelectionRange(v.length,v.length)};
+ bind();
+}
+function page(id){
+ const i=S.findIndex(x=>x.id===id),x=S[i];if(!x)return home();
+ $('#title').textContent=x.t;$('#back').style.visibility='visible';
+ let h=`<h2>${x.ic} ${esc(x.t)}</h2>`+(x.lead?`<p class="lead">${esc(x.lead)}</p>`:'');
+ if(x.steps)h+='<ol class="steps">'+x.steps.map(v=>v.h?`<li class="h">■ ${esc(v.h)}</li>`:`<li>${esc(v)}</li>`).join('')+'</ol>';
+ if(x.table)h+='<table>'+x.table.map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')+'</table>';
+ (x.tips||[]).forEach(t=>h+=`<div class="tip"><b>ポイント</b>　${esc(t)}</div>`);
+ h+='<div class="pages">'+x.pages.map(n=>`<figure><img loading="lazy" src="${P(n)}" alt="手順書 ${n-2}ページ"><figcaption>手順書 ${n-2}ページ（タップで拡大）</figcaption></figure>`).join('')+'</div>';
+ const pv=S[i-1],nx=S[i+1];
+ h+=`<div class="nav"><button ${pv?`data-id="${pv.id}"`:'disabled'}>‹ ${pv?esc(pv.t):''}</button><button ${nx?`data-id="${nx.id}"`:'disabled'}>${nx?esc(nx.t):''} ›</button></div>`;
+ main.innerHTML=h;scrollTo(0,0);bind();
+ main.querySelectorAll('.pages img').forEach(im=>im.onclick=()=>openZoom(im.src));
+}
+function bind(){main.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.id})}
+function route(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith('q='))home(h.slice(2));else if(h)page(h);else home()}
+$('#back').onclick=()=>history.length>1?history.back():(location.hash='');
+$('#home').onclick=()=>{location.hash=''};
+addEventListener('hashchange',route);route();
+/* ---- zoom viewer ---- */
+const Z=$('#zoom'),ZI=Z.querySelector('img');let sc=1,tx=0,ty=0,base=1,pts=new Map(),last=null,lastTap=0;
+function apply(){ZI.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`}
+function fit(){base=Math.min(innerWidth/ZI.naturalWidth,innerHeight/ZI.naturalHeight);sc=base;tx=(innerWidth-ZI.naturalWidth*sc)/2;ty=(innerHeight-ZI.naturalHeight*sc)/2;apply()}
+function openZoom(src){ZI.onload=fit;ZI.src=src;Z.style.display='block';if(ZI.complete)fit();history.pushState({z:1},'')}
+function closeZoom(){Z.style.display='none'}
+Z.querySelector('.close').onclick=()=>history.back();
+addEventListener('popstate',()=>{if(Z.style.display==='block')closeZoom()});
+function zoomAt(f,cx,cy){const ns=Math.max(base,Math.min(base*8,sc*f));f=ns/sc;tx=cx-(cx-tx)*f;ty=cy-(cy-ty)*f;sc=ns;apply()}
+Z.addEventListener('pointerdown',e=>{if(e.target.closest('.close'))return;Z.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});last=null;
+ if(pts.size===1){const t=Date.now();if(t-lastTap<300){sc>base*1.1?fit():zoomAt(2.5,e.clientX,e.clientY);lastTap=0}else lastTap=t}});
+Z.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);const a=[...pts.values()];
+ if(pts.size===1){tx+=e.clientX-p.x;ty+=e.clientY-p.y;apply()}
+ else if(pts.size===2){pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const b=[...pts.values()];const d=Math.hypot(b[0].x-b[1].x,b[0].y-b[1].y);const cx=(b[0].x+b[1].x)/2,cy=(b[0].y+b[1].y)/2;
+  if(last){zoomAt(d/last.d,cx,cy);tx+=cx-last.cx;ty+=cy-last.cy;apply()}last={d,cx,cy};return}
+ pts.set(e.pointerId,{x:e.clientX,y:e.clientY})});
+const up=e=>{pts.delete(e.pointerId);last=null};Z.addEventListener('pointerup',up);Z.addEventListener('pointercancel',up);
+Z.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY<0?1.2:1/1.2,e.clientX,e.clientY)},{passive:false});
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
